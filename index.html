@@ -34,7 +34,7 @@
   --r:10px; --cut:calc(14px); --chamfer:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px); --wrap:1160px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:116px}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased;color-scheme:light}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -74,18 +74,27 @@ p{text-wrap:pretty}
 .nav .btn::after{width:42px;margin-block:-11px;margin-inline-start:18px;font-size:18px}
 .nav .btn:hover::after{width:50px}
 @media(max-width:820px){.nav ul{display:none}}
+.announce{background:var(--green);color:#fff;font-weight:700;font-size:15px}
+.announce a{display:flex;justify-content:center;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:9px 16px;text-decoration:none;text-align:center;transition:background .25s}
+.announce a:hover{background:var(--green-d)}
+.announce .tag{background:#d8b47e;color:var(--ink);padding:2px 12px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);font-size:14px}
+.announce .dot{width:9px;height:9px;background:#d8b47e;transform:rotate(45deg);animation:pulse 1.8s ease-in-out infinite}
+.announce u{text-underline-offset:4px;text-decoration-thickness:2px}
+@keyframes pulse{50%{transform:rotate(45deg) scale(1.7);opacity:.5}}
 </style>
 <header class="nav">
+  <div class="announce"><a href="https://forms.gle/NhnRqpRWiuRjMpYi9" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><span>ההרשמה לשיעורי רכיבה בעיצומה</span><span class="tag">מקומות אחרונים</span><u>להרשמה ←</u></a></div>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="MRH Ranch, לראש העמוד">MRH<small>RANCH</small></a>
     <nav aria-label="ראשי"><ul>
+      <li><a href="#register">הרשמה</a></li>
       <li><a href="#about">על החווה</a></li>
       <li><a href="#services">שירותים</a></li>
       <li><a href="#match">איזה מסלול מתאים לי</a></li>
       <li><a href="#farm">החווה</a></li>
       <li><a href="#contact">יצירת קשר</a></li>
     </ul></nav>
-    <a class="btn btn-clay" href="https://wa.me/972559690839" target="_blank" rel="noopener">שיחה בוואטסאפ</a>
+    <a class="btn btn-clay" href="https://forms.gle/NhnRqpRWiuRjMpYi9" target="_blank" rel="noopener">הרשמה לשיעורים</a>
   </div>
 </header>
 
@@ -123,7 +132,7 @@ p{text-wrap:pretty}
       <h1>חוות סוסים <em>בלב הנוף.</em></h1>
       <p class="lead">רכיבה טיפולית, רכיבה מערבית, ימי גיבוש ואילוף, בחווה משפחתית ומקצועית עם 30 שנות ניסיון עם סוסים. כל רוכב מקבל יחס אישי, על רקע הרי השומרון.</p>
       <div class="hero-cta">
-        <a class="btn btn-clay" href="https://wa.me/972559690839?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA%20%D7%91%D7%97%D7%95%D7%95%D7%AA%20MRH" target="_blank" rel="noopener">לתיאום ביקור היכרות</a>
+        <a class="btn btn-clay" href="https://forms.gle/NhnRqpRWiuRjMpYi9" target="_blank" rel="noopener">להרשמה לשיעורי רכיבה</a>
         <a class="btn btn-line" href="#services">לכל השירותים</a>
       </div>
       <div class="facts">
@@ -151,6 +160,69 @@ p{text-wrap:pretty}
   <span>רכיבה טיפולית</span><span>רכיבה מערבית</span><span>ימי גיבוש</span><span>אילוף סוסים</span><span>פנסיון</span><span>בר ובת מצווה</span><span>סדנאות הורה וילד</span>
   <span>רכיבה טיפולית</span><span>רכיבה מערבית</span><span>ימי גיבוש</span><span>אילוף סוסים</span><span>פנסיון</span><span>בר ובת מצווה</span><span>סדנאות הורה וילד</span>
 </div></div>
+
+
+<!-- REGISTER -->
+<style>
+.register{padding:96px 0;background:var(--green);position:relative;overflow:hidden}
+.register::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 2px,transparent 2px 22px);pointer-events:none}
+.ticket{position:relative;display:grid;grid-template-columns:1fr 270px;background:var(--paper);filter:drop-shadow(0 30px 30px rgba(10,24,14,.35))}
+.ticket-main{padding:46px 48px}
+.ticket-main .eyebrow{color:var(--green)}
+.ticket-main h2{font-size:clamp(34px,4.6vw,58px);margin-bottom:16px}
+.ticket-main p.lead{color:var(--ink-2);max-width:32em;margin-bottom:22px}
+.levels{list-style:none;display:grid;gap:10px;margin-bottom:30px}
+.levels li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;font-weight:500}
+.levels li::before{content:"";width:14px;height:14px;margin-top:8px;background:var(--clay);transform:rotate(45deg)}
+.ticket-actions{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center}
+.contact-line{font-size:16px;color:var(--ink-2);line-height:1.5}
+.contact-line b{display:block;font-size:19px;color:var(--ink)}
+.contact-line a{color:var(--clay);font-weight:800;direction:ltr;unicode-bidi:embed;display:inline-block}
+.kupot{margin-top:26px;padding-top:18px;border-top:1px dashed rgba(22,35,28,.3);font-size:14.5px;color:var(--muted)}
+.ticket-stub{position:relative;background:var(--ink);color:var(--paper);padding:34px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;border-inline-start:3px dashed var(--paper)}
+.ticket-stub::before,.ticket-stub::after{content:"";position:absolute;width:30px;height:30px;border-radius:50%;background:var(--green);inset-inline-start:-16px}
+.ticket-stub::before{top:-15px}.ticket-stub::after{bottom:-15px}
+.stub-top{font-size:13px;letter-spacing:.12em;color:#d8b47e;font-weight:700}
+.stub-big{font-family:var(--display);font-size:42px;line-height:1.02;transform:rotate(-4deg);transform-origin:right}
+.stub-big em{font-style:normal;color:#d8b47e;display:block}
+.barcode{height:54px;background:repeating-linear-gradient(90deg,var(--paper) 0 3px,transparent 3px 6px,var(--paper) 6px 7px,transparent 7px 12px,var(--paper) 12px 16px,transparent 16px 18px);opacity:.9}
+@media(max-width:860px){
+  .register{padding:64px 0}
+  .ticket{grid-template-columns:1fr}
+  .ticket-main{padding:32px 24px}
+  .ticket-stub{border-inline-start:0;border-top:3px dashed var(--paper);flex-direction:row;align-items:center;padding:24px;flex-wrap:wrap}
+  .ticket-stub::before{top:-16px;inset-inline-start:-16px}
+  .ticket-stub::after{top:-16px;bottom:auto;inset-inline-start:auto;inset-inline-end:-16px}
+  .stub-big{font-size:34px}
+  .barcode{width:100%;height:40px}
+}
+</style>
+<section class="register" id="register">
+  <div class="wrap">
+    <div class="ticket">
+      <div class="ticket-main">
+        <div class="eyebrow">הרשמה פתוחה</div>
+        <h2>ההרשמה לשיעורי רכיבה בעיצומה</h2>
+        <p class="lead">הצטרפו למועדון רכיבה שהוא משפחה. העבודה עם הסוסים מקנה שליטה עצמית וביטחון, יכולות ריכוז והתמדה, באווירה חמה ומשפחתית ובמקום מקצועי ללא פשרות.</p>
+        <ul class="levels">
+          <li>רכיבה טיפולית ורכיבה מערבית</li>
+          <li>אימוני אקסטרים קאובוי והצטרפות לנבחרת השומרון</li>
+          <li>לכל הרמות: ילדים, נוער ומבוגרים</li>
+        </ul>
+        <div class="ticket-actions">
+          <a class="btn btn-clay" href="https://forms.gle/NhnRqpRWiuRjMpYi9" target="_blank" rel="noopener">להרשמה</a>
+          <div class="contact-line"><b>לפרטים נוספים: מעין</b><a href="https://wa.me/972559690839" target="_blank" rel="noopener">055-969-0839</a></div>
+        </div>
+        <p class="kupot">עובדים עם קופות חולים מכבי ולאומית.</p>
+      </div>
+      <div class="ticket-stub" aria-hidden="true">
+        <div class="stub-top">MRH RANCH</div>
+        <div class="stub-big">מקומות<em>אחרונים</em></div>
+        <div class="barcode"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ABOUT -->
 <style>
@@ -383,7 +455,7 @@ form.book h3{font-size:28px}
       <h2>בואו נכיר את הסוסים</h2>
       <p class="sub">רוצים לקבוע שיעור, לתכנן אירוע או לתאם ביקור היכרות? נחזור אליכם במהירות.</p>
       <div class="ways">
-        <a class="way" href="https://wa.me/972559690839" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.400 7.800L3 21l1.300-4.400A9 9 0 1 1 21 12z"/></svg></span><span><small>טלפון ווטסאפ</small><strong class="ltr">055-969-0839</strong></span></a>
+        <a class="way" href="https://wa.me/972559690839" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.400 7.800L3 21l1.300-4.400A9 9 0 1 1 21 12z"/></svg></span><span><small>מעין, פרטים והרשמה בוואטסאפ</small><strong class="ltr">055-969-0839</strong></span></a>
         <a class="way" href="https://instagram.com/MRH_RANCH" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".6"/></svg></span><span><small>אינסטגרם</small><strong class="ltr">@MRH_RANCH</strong></span></a>
         <div class="way"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg></span><span><small>מיקום</small><strong>איתמר, שומרון, בכניסה ליישוב</strong><small>ביקורים בתיאום מראש בלבד</small></span></div>
       </div>
@@ -418,7 +490,7 @@ footer a:hover{color:#d8b47e}
   <div class="wrap">
     <div class="foot">
       <div><a class="brand" href="#top">MRH<small>RANCH</small></a><p>מחברים בין אנשים, טבע וסוסים.</p></div>
-      <div><h4>ניווט</h4><ul><li><a href="#about">על החווה</a></li><li><a href="#services">שירותים</a></li><li><a href="#farm">החווה</a></li><li><a href="#contact">יצירת קשר</a></li></ul></div>
+      <div><h4>ניווט</h4><ul><li><a href="#register">הרשמה לשיעורים</a></li><li><a href="#about">על החווה</a></li><li><a href="#services">שירותים</a></li><li><a href="#farm">החווה</a></li><li><a href="#contact">יצירת קשר</a></li></ul></div>
       <div><h4>איתמר, שומרון</h4><ul><li>בכניסה ליישוב</li><li>ביקורים בתיאום מראש</li><li><a href="https://wa.me/972559690839" target="_blank" rel="noopener">ווטסאפ</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 MRH Ranch</span><span>כל הזכויות שמורות</span></div>
