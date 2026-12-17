@@ -11,7 +11,7 @@
 <style>
 /* Layout idea: asymmetric editorial ranch poster. Arch-framed photos, big slab wordmark, bento services, sticky WhatsApp CTA. */
 :root{
-  --ink:#16231c; --ink-2:#22352b; --clay:#c25b32; --clay-d:#9c4322;
+  --ink:#16231c; --ink-2:#22352b; --clay:#8a5530; --clay-d:#6b4025; --green:#3f6b46; --green-d:#2f5236;
   --sand:#f1e8d8; --sand-2:#e5d7bd; --paper:#faf6ee; --sky:#cfe1ea; --muted:#5b6a60;
   --display:"Secular One","Heebo",system-ui,sans-serif; --slab:"Alfa Slab One",Georgia,serif; --body:"Heebo",system-ui,sans-serif;
   --r:28px; --wrap:1160px;
@@ -72,7 +72,7 @@ p{text-wrap:pretty}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end}
 .hero-copy{padding-bottom:72px}
 .hero h1{font-size:clamp(44px,7vw,92px);letter-spacing:-.01em;margin-bottom:22px}
-.hero h1 em{font-style:normal;color:var(--clay);display:block}
+.hero h1 em{font-style:normal;color:var(--green);display:block}
 .hero p.lead{font-size:clamp(18px,2vw,21px);max-width:34em;color:var(--ink-2);margin-bottom:32px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:44px}
 .facts{display:flex;flex-wrap:wrap;gap:12px 36px;padding-top:26px;border-top:1px solid rgba(22,35,28,.18)}
@@ -82,7 +82,7 @@ p{text-wrap:pretty}
 .arch{position:relative;border-radius:999px 999px 0 0;overflow:hidden;aspect-ratio:4/5.3;background:var(--sand-2);box-shadow:0 40px 60px -40px rgba(22,35,28,.6)}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:48% 50%}
 .arch::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(22,35,28,.35),transparent 40%)}
-.stamp{position:absolute;z-index:3;inset-inline-start:-18px;bottom:64px;width:132px;height:132px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:19px;line-height:1.15;transform:rotate(-10deg);box-shadow:0 14px 30px -12px var(--clay-d);border:3px dashed rgba(255,255,255,.65);outline:6px solid var(--clay)}
+.stamp{position:absolute;z-index:3;inset-inline-start:-18px;bottom:64px;width:132px;height:132px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:19px;line-height:1.15;transform:rotate(-10deg);box-shadow:0 14px 30px -12px var(--green-d);border:3px dashed rgba(255,255,255,.65);outline:6px solid var(--green)}
 .hero-art{position:relative}
 @media(max-width:900px){
   .hero .wrap{grid-template-columns:1fr;gap:0}
@@ -117,10 +117,10 @@ p{text-wrap:pretty}
 
 <!-- MARQUEE -->
 <style>
-.strip{background:var(--ink);color:var(--sand);overflow:hidden;padding:18px 0;border-block:4px solid var(--clay)}
+.strip{background:var(--ink);color:var(--sand);overflow:hidden;padding:18px 0;border-block:4px solid var(--green)}
 .strip-track{display:flex;gap:48px;width:max-content;animation:slide 38s linear infinite;font-family:var(--display);font-size:24px;white-space:nowrap}
 .strip-track span{display:flex;align-items:center;gap:48px}
-.strip-track span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--clay)}
+.strip-track span::after{content:"";width:12px;height:12px;border-radius:50%;background:#d8b47e}
 @keyframes slide{to{transform:translateX(50%)}}
 </style>
 <div class="strip" aria-hidden="true"><div class="strip-track">
@@ -173,14 +173,14 @@ p{text-wrap:pretty}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:52px}
 .sec-head h2{font-size:clamp(36px,5vw,64px);max-width:12em}
 .sec-head p{max-width:26em;color:rgba(250,246,238,.72)}
-.services .eyebrow{color:#f0a27f}
+.services .eyebrow{color:#d8b47e}
 .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
 .card{position:relative;border-radius:var(--r);overflow:hidden;min-height:420px;display:flex;align-items:flex-end;isolation:isolate}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(14,24,18,.94) 8%,rgba(14,24,18,.45) 50%,rgba(14,24,18,.05))}
 .card:hover img{transform:scale(1.06)}
 .card-body{padding:30px;width:100%}
-.card .num{font-family:var(--slab);color:#f0a27f;font-size:15px;letter-spacing:.1em;margin-bottom:8px;direction:ltr;text-align:right}
+.card .num{font-family:var(--slab);color:#d8b47e;font-size:15px;letter-spacing:.1em;margin-bottom:8px;direction:ltr;text-align:right}
 .card h3{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
 .card p{color:rgba(250,246,238,.84);font-size:16.5px;max-width:30em;line-height:1.6}
 .card a.more{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-weight:700;text-decoration:none;color:#fff;border-bottom:2px solid var(--clay);padding-bottom:3px;transition:gap .25s}
@@ -188,7 +188,7 @@ p{text-wrap:pretty}
 .c1{grid-column:span 7}.c2{grid-column:span 5}.c3{grid-column:span 5}.c4{grid-column:span 7}
 .c2 img,.c3 img{object-position:50% 40%}
 .c4 img{object-position:50% 30%}
-.card.plain{background:var(--clay)}
+.card.plain{background:var(--green)}
 .card.plain::before{background:linear-gradient(to top,rgba(14,24,18,.55),transparent 60%)}
 .card .shoe{position:absolute;inset-inline-start:6%;top:8%;width:46%;max-width:300px;color:rgba(255,255,255,.22);z-index:-1;transform:rotate(-14deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .card.plain:hover .shoe{transform:rotate(-4deg) scale(1.05)}
@@ -305,7 +305,7 @@ p{text-wrap:pretty}
 
 <!-- STEPS -->
 <style>
-.steps{padding:90px 0;background:var(--clay);color:#fff;position:relative;overflow:hidden}
+.steps{padding:90px 0;background:var(--green);color:#fff;position:relative;overflow:hidden}
 .steps::before{content:"MRH";position:absolute;inset-inline-end:-20px;bottom:-60px;font-family:var(--slab);font-size:300px;line-height:1;color:rgba(255,255,255,.08);direction:ltr}
 .steps h2{font-size:clamp(32px,4vw,52px);margin-bottom:44px;position:relative}
 .step-row{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative}
@@ -384,7 +384,7 @@ footer .brand{color:var(--paper);font-size:34px;margin-bottom:12px}
 footer h4{font-family:var(--display);font-weight:400;font-size:20px;color:var(--paper);margin-bottom:12px}
 footer ul{list-style:none;display:grid;gap:8px}
 footer a{text-decoration:none}
-footer a:hover{color:#f0a27f}
+footer a:hover{color:#d8b47e}
 .legal{padding-top:24px;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:800px){.foot{grid-template-columns:1fr}}
 </style>
@@ -429,7 +429,7 @@ footer a:hover{color:#f0a27f}
     var t=document.getElementById("f-topic").value;
     var m=document.getElementById("f-msg").value.trim();
     var note=document.getElementById("formNote");
-    if(!n||!c){note.textContent="נא למלא שם ודרך חזרה, ונמשיך.";note.style.color="#9c4322";return}
+    if(!n||!c){note.textContent="נא למלא שם ודרך חזרה, ונמשיך.";note.style.color="#6b4025";return}
     var txt="שלום, שמי "+n+".\nמתעניין/ת ב: "+t+"\nליצירת קשר: "+c+(m?"\n"+m:"");
     note.style.color="";note.textContent="פותחים את וואטסאפ עם ההודעה שלכם.";
     window.open(WA+encodeURIComponent(txt),"_blank","noopener");
