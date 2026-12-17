@@ -173,8 +173,8 @@ p{text-wrap:pretty}
 .ticket-main h2{font-size:clamp(34px,4.6vw,58px);margin-bottom:16px}
 .ticket-main p.lead{color:var(--ink-2);max-width:32em;margin-bottom:22px}
 .levels{list-style:none;display:grid;gap:10px;margin-bottom:30px}
-.levels li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;font-weight:500}
-.levels li::before{content:"";width:14px;height:14px;margin-top:8px;background:var(--clay);transform:rotate(45deg)}
+.levels li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:center;font-weight:500}
+.levels li::before{content:"";width:24px;height:24px;border-radius:5px;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/16px no-repeat}
 .ticket-actions{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center}
 .contact-line{font-size:16px;color:var(--ink-2);line-height:1.5}
 .contact-line b{display:block;font-size:19px;color:var(--ink)}
@@ -349,8 +349,8 @@ p{text-wrap:pretty}
 .amount{font-family:var(--slab);font-size:clamp(56px,7vw,92px);line-height:1;color:var(--green);direction:ltr;text-align:right;margin:14px 0 22px;display:flex;align-items:baseline;gap:10px;justify-content:flex-end}
 .amount small{font-family:var(--body);font-size:22px;font-weight:700;color:var(--ink)}
 .price-main ul{list-style:none;display:grid;gap:10px;grid-template-columns:1fr 1fr}
-.price-main li{display:flex;gap:12px;align-items:start;font-size:16.5px;line-height:1.45}
-.price-main li::before{content:"";flex:none;width:9px;height:9px;margin-top:8px;background:var(--green);transform:rotate(45deg)}
+.price-main li{display:flex;gap:12px;align-items:center;font-size:17px;line-height:1.4;padding:6px 0}
+.price-main li::before{content:"";flex:none;width:24px;height:24px;margin-top:0;border-radius:5px;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 3px 8px -3px var(--green-d)}
 .price-add{background:var(--sand);padding:44px;clip-path:var(--chamfer)}
 .price-add h3{font-size:26px;margin-bottom:18px}
 .price-add ul{list-style:none}
