@@ -228,7 +228,7 @@ body{font-weight:400}
 </style>
 <main id="top">
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true"><img src="/hero-ranch.jpg" alt="" class="on" fetchpriority="high"><video class="hv" muted playsinline preload="none" poster="/hero-video-poster.jpg" data-src="/hero-video.mp4"></video></div>
+  <div class="hero-bg" aria-hidden="true"><img src="/hero-ranch.jpg" alt="" class="on" fetchpriority="high"></div>
   <div class="wrap">
     <div class="hero-copy">
       <div class="eyebrow">איתמר, שומרון</div>
@@ -653,6 +653,10 @@ body{font-weight:400}
   </div>
 </section>
 
+<section class="reel" aria-label="סרטון מהחווה">
+  <div class="reel-frame"><video muted playsinline preload="none" poster="/ranch-reel-poster.jpg" data-src="/ranch-reel.mp4" aria-label="רוכב בגלופ במגרש עם דגל ישראל"></video></div>
+</section>
+
 <!-- STEPS -->
 <style>
 .steps{padding:90px 0;background:var(--green);color:#fff;position:relative;overflow:hidden}
@@ -883,13 +887,13 @@ footer .brand small{color:var(--clay)!important}
 .life .masonry.mm{column-count:auto;column-gap:0;display:flex;gap:14px;align-items:flex-start}
 .life .masonry .mc{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:14px}
 .life .masonry.mm .shot{margin:0}
-.hero-bg .hv{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
-@media(max-width:900px) and (orientation:portrait){
-  .hero.has-video .hero-bg img.on{opacity:0}
-  .hero.has-video .hero-bg .hv{display:block;opacity:1}
-  .hero.has-video .hero-bg .hv.fade{opacity:0}
-  .hero-bg::after{background:linear-gradient(180deg,rgba(247,245,240,.62) 0%,rgba(247,245,240,.42) 40%,rgba(247,245,240,.1) 75%)}
-}
+.reel{background:var(--sand);padding:0}
+.reel-frame{position:relative;margin:0 auto;aspect-ratio:9/16;width:100%;max-height:78svh;background:var(--sand-2);overflow:hidden}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.reel video.on{opacity:1}.reel video.fade{opacity:0}
+.reel-frame::after{content:"";position:absolute;inset:0;background:rgba(247,245,240,.08);pointer-events:none}
+@media(min-width:901px){.reel{padding:72px 0}.reel-frame{width:min(360px,38svh*.5625*2);max-height:none;height:640px;aspect-ratio:auto;border-radius:2px}}
+@media(max-width:900px){.reel-frame{max-height:none;aspect-ratio:auto;height:min(78svh,620px)}}
 /* soft reveal on scroll */
 html.js .rv{opacity:0;transform:translateY(18px);transition:opacity 1.1s ease,transform 1.1s ease}
 html.js .rv.in{opacity:1;transform:none}
@@ -1068,12 +1072,13 @@ function ratio(b){var i=b.querySelector("img"),w=+i.getAttribute("width")||1,h=+
 function layout(){var n=window.innerWidth>900?3:2;if(n===cur)return;cur=n;box.classList.add("mm");box.innerHTML="";var cols=[],hs=[];for(var c=0;c<n;c++){var d=document.createElement("div");d.className="mc";box.appendChild(d);cols.push(d);hs.push(0)}
 items.forEach(function(b){var k=0;for(var c=1;c<n;c++){if(hs[c]<hs[k])k=c}cols[k].appendChild(b);hs[k]+=ratio(b)})}
 layout();var t;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(layout,150)})})();</script>
-<script>(function(){var v=document.querySelector(".hero-bg .hv"),h=document.querySelector(".hero");if(!v||!h)return;
-var c=navigator.connection||{};if(matchMedia("(prefers-reduced-motion:reduce)").matches||c.saveData||!matchMedia("(max-width:900px) and (orientation:portrait)").matches)return;
-v.src=v.getAttribute("data-src");
-v.addEventListener("playing",function(){h.classList.add("has-video")},{once:true});
+<script>(function(){var v=document.querySelector(".reel video");if(!v)return;var c=navigator.connection||{};
+if(matchMedia("(prefers-reduced-motion:reduce)").matches||c.saveData)return;
+var loaded=false;function start(){if(!loaded){loaded=true;v.src=v.getAttribute("data-src")}var p=v.play();if(p&&p.catch)p.catch(function(){})}
+v.addEventListener("playing",function(){v.classList.add("on")});
 v.addEventListener("timeupdate",function(){if(v.duration&&v.currentTime>v.duration-.7)v.classList.add("fade")});
-v.addEventListener("ended",function(){v.currentTime=0;var p=v.play();v.classList.remove("fade")});
-var p=v.play();if(p&&p.catch)p.catch(function(){})})();</script>
+v.addEventListener("ended",function(){v.currentTime=0;v.classList.remove("fade");var p=v.play();if(p&&p.catch)p.catch(function(){})});
+if(!("IntersectionObserver"in window))return;
+new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)start();else if(loaded)v.pause()})},{threshold:.3}).observe(v)})();</script>
 </body>
 </html>
