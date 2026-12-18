@@ -30,7 +30,7 @@
 /* Layout idea: asymmetric editorial ranch poster. Arch-framed photos, big slab wordmark, bento services, sticky WhatsApp CTA. */
 :root{
   --ink:#16231c; --ink-2:#22352b; --clay:#8a5530; --clay-d:#6b4025; --green:#3f6b46; --green-d:#2f5236;
-  --sand:#f1e8d8; --sand-2:#e5d7bd; --paper:#faf6ee; --sky:#cfe1ea; --muted:#5b6a60;
+  --sand:#e2ebdf; --sand-2:#cfdccb; --paper:#f3f7f1; --sky:#cfe1ea; --muted:#5b6a60;
   --display:"Secular One","Heebo",system-ui,sans-serif; --slab:"Alfa Slab One",Georgia,serif; --body:"Heebo",system-ui,sans-serif;
   --r:10px; --cut:calc(14px); --chamfer:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px); --wrap:1160px;
 }
@@ -384,10 +384,10 @@ html[dir="ltr"] .hero h1 em{display:block}
 .shot::after{content:"+";position:absolute;inset-inline-start:12px;bottom:12px;width:34px;height:34px;display:grid;place-items:center;background:var(--paper);color:var(--ink);font-weight:800;font-size:20px;opacity:0;transition:opacity .25s;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
 .shot:hover::after,.shot:focus-visible::after{opacity:1}
 .pricing{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;margin-top:72px}
-.price-main{background:#fffdf8;color:var(--ink);padding:0;clip-path:var(--chamfer);display:flex;flex-direction:column}
+.price-main{background:#fbfdfa;color:var(--ink);padding:0;clip-path:var(--chamfer);display:flex;flex-direction:column}
 .pm-photo{position:relative;height:230px;overflow:hidden;flex:none}
 .pm-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.pm-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#fffdf8 2%,rgba(255,253,248,0) 55%)}
+.pm-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#fbfdfa 2%,rgba(251,253,250,0) 55%)}
 .pm-body{padding:0 44px 44px;margin-top:-34px;position:relative;z-index:1}
 .price-main .eyebrow{color:var(--green)}
 .price-main h3{font-size:30px;margin-bottom:6px}
