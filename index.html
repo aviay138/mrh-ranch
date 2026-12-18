@@ -25,13 +25,13 @@
 <!-- ranch-shared-head -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Amatic+SC:wght@700&family=Rubik:wght@300;400;500;600;700&family=Heebo:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Amatic+SC:wght@700&family=Open+Sans:wght@400;500;600;700&family=Heebo:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: asymmetric editorial ranch poster. Arch-framed photos, big slab wordmark, bento services, sticky WhatsApp CTA. */
 :root{
   --ink:#33261d; --ink-2:#46352a; --clay:#8a5530; --clay-d:#6b4025; --green:#3f6b46; --green-d:#2f5236;
   --sand:#e2ebdf; --sand-2:#cfdccb; --paper:#f3f7f1; --sky:#cfe1ea; --muted:#6b5d52;
-  --display:"Rubik","Heebo",system-ui,sans-serif; --hand:"Amatic SC","Rubik",cursive; --slab:"Alfa Slab One",Georgia,serif; --body:"Rubik","Heebo",system-ui,sans-serif;
+  --display:"Open Sans","Heebo",system-ui,sans-serif; --hand:"Amatic SC","Open Sans",cursive; --slab:"Alfa Slab One",Georgia,serif; --body:"Open Sans","Heebo",system-ui,sans-serif;
   --r:10px; --cut:calc(14px); --chamfer:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px); --wrap:1160px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -63,7 +63,7 @@ p{text-wrap:pretty}
 .langbtn{font:800 15px var(--body);letter-spacing:.06em;color:var(--ink);background:var(--sand-2);border:0;min-width:48px;height:44px;padding:0 14px;cursor:pointer;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);transition:background .25s,color .25s}
 .langbtn:hover{background:var(--ink);color:var(--paper)}
 .langbtn:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--clay)}
-html[lang="en"]{--display:"Rubik",system-ui,sans-serif}
+html[lang="en"]{--display:"Open Sans",system-ui,sans-serif}
 html[lang="en"] h2,html[lang="en"] h3{font-weight:800;letter-spacing:-.012em;line-height:1.12}
 html[lang="en"] h1{font-family:var(--slab);font-weight:400;font-size:clamp(40px,6vw,80px);line-height:1.04}
 html[lang="en"] .facts b,html[lang="en"] .stamp,html[lang="en"] .stub-big,html[lang="en"] .strip-track{font-family:var(--slab);font-weight:400}
