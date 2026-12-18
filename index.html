@@ -228,7 +228,7 @@ body{font-weight:400}
 </style>
 <main id="top">
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true"><img src="/hero-ranch.jpg" alt="" class="on" fetchpriority="high"></div>
+  <div class="hero-bg" aria-hidden="true"><img src="/hero-ranch.jpg" alt="" class="on" fetchpriority="high"><video class="hv" muted playsinline preload="none" poster="/hero-video-poster.jpg" data-src="/hero-video.mp4"></video></div>
   <div class="wrap">
     <div class="hero-copy">
       <div class="eyebrow">איתמר, שומרון</div>
@@ -883,6 +883,13 @@ footer .brand small{color:var(--clay)!important}
 .life .masonry.mm{column-count:auto;column-gap:0;display:flex;gap:14px;align-items:flex-start}
 .life .masonry .mc{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:14px}
 .life .masonry.mm .shot{margin:0}
+.hero-bg .hv{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+@media(max-width:900px) and (orientation:portrait){
+  .hero.has-video .hero-bg img.on{opacity:0}
+  .hero.has-video .hero-bg .hv{display:block;opacity:1}
+  .hero.has-video .hero-bg .hv.fade{opacity:0}
+  .hero-bg::after{background:linear-gradient(180deg,rgba(247,245,240,.62) 0%,rgba(247,245,240,.42) 40%,rgba(247,245,240,.1) 75%)}
+}
 /* soft reveal on scroll */
 html.js .rv{opacity:0;transform:translateY(18px);transition:opacity 1.1s ease,transform 1.1s ease}
 html.js .rv.in{opacity:1;transform:none}
@@ -1061,5 +1068,12 @@ function ratio(b){var i=b.querySelector("img"),w=+i.getAttribute("width")||1,h=+
 function layout(){var n=window.innerWidth>900?3:2;if(n===cur)return;cur=n;box.classList.add("mm");box.innerHTML="";var cols=[],hs=[];for(var c=0;c<n;c++){var d=document.createElement("div");d.className="mc";box.appendChild(d);cols.push(d);hs.push(0)}
 items.forEach(function(b){var k=0;for(var c=1;c<n;c++){if(hs[c]<hs[k])k=c}cols[k].appendChild(b);hs[k]+=ratio(b)})}
 layout();var t;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(layout,150)})})();</script>
+<script>(function(){var v=document.querySelector(".hero-bg .hv"),h=document.querySelector(".hero");if(!v||!h)return;
+var c=navigator.connection||{};if(matchMedia("(prefers-reduced-motion:reduce)").matches||c.saveData||!matchMedia("(max-width:900px) and (orientation:portrait)").matches)return;
+v.src=v.getAttribute("data-src");
+v.addEventListener("playing",function(){h.classList.add("has-video")},{once:true});
+v.addEventListener("timeupdate",function(){if(v.duration&&v.currentTime>v.duration-.7)v.classList.add("fade")});
+v.addEventListener("ended",function(){v.currentTime=0;var p=v.play();v.classList.remove("fade")});
+var p=v.play();if(p&&p.catch)p.catch(function(){})})();</script>
 </body>
 </html>
