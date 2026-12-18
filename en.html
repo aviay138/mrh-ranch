@@ -1,0 +1,28 @@
+---
+permalink: /en/
+---
+{%- capture ranch_html -%}{% include_relative index.html %}{%- endcapture -%}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRH Ranch</title>
+<meta name="description" content="Therapeutic and Western riding, team-building days and horse training at a family ranch in Itamar, Samaria.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="MRH Ranch">
+<meta property="og:url" content="https://mrh-ranch.avihaydigital.com/en/">
+<meta property="og:title" content="MRH Ranch | Itamar, Samaria">
+<meta property="og:description" content="Therapeutic and Western riding, team-building days and horse training at a family ranch in Itamar, Samaria.">
+<meta property="og:image" content="https://mrh-ranch.avihaydigital.com/mrh-ranch-share-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A rider on a brown horse in the arena, alongside the MRH Ranch name and riding information.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MRH Ranch | Itamar, Samaria">
+<meta name="twitter:description" content="Therapeutic and Western riding, team-building days and horse training at a family ranch in Itamar, Samaria.">
+<meta name="twitter:image" content="https://mrh-ranch.avihaydigital.com/mrh-ranch-share-en.jpg">
+<meta name="twitter:image:alt" content="A rider on a brown horse in the arena, alongside the MRH Ranch name and riding information.">
+{{ ranch_html | split: "<!-- ranch-shared-head -->" | last }}
