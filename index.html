@@ -35,7 +35,7 @@
   --r:10px; --cut:calc(14px); --chamfer:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px); --wrap:1160px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:116px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased;color-scheme:light}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -84,6 +84,21 @@ html[dir="ltr"] .stub-big{transform-origin:left}
 html[dir="ltr"] .steps::before{inset-inline-end:auto;inset-inline-start:-20px}
 html[dir="ltr"] .shot::after{inset-inline-start:auto;inset-inline-end:12px}
 html[dir="ltr"] .announce u{text-underline-offset:4px}
+.nav .btn{white-space:nowrap}
+@media(max-width:560px){
+  .announce{font-size:13px}
+  .announce a{flex-wrap:nowrap;gap:8px;padding:6px 12px}
+  .announce .tag{font-size:12px;padding:1px 9px;white-space:nowrap}
+  .announce u,.announce .dot{display:none}
+  .announce a span:first-of-type:not(.dot){white-space:nowrap}
+  .nav .wrap{height:58px}
+  .brand{font-size:22px}
+  .nav .btn{font-size:14px;padding-block:9px;padding-inline-start:16px}
+  .nav .btn::after{width:34px;margin-block:-9px;margin-inline-start:12px;font-size:16px}
+  .nav .btn:hover::after{width:38px}
+  .langbtn{height:38px}
+}
+@media(max-width:420px){.brand small{display:none}}
 html[dir="ltr"] .hero h1 em{display:block}
 @media(max-width:420px){.nav-end{gap:8px}.langbtn{min-width:42px;padding:0 10px}}
 </style>
@@ -105,15 +120,15 @@ html[dir="ltr"] .hero h1 em{display:block}
 .nav .btn:hover::after{width:50px}
 @media(max-width:1060px){.nav ul{display:none}}
 .announce{background:var(--green);color:#fff;font-weight:700;font-size:15px}
-.announce a{display:flex;justify-content:center;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:9px 16px;text-decoration:none;text-align:center;transition:background .25s}
+.announce a{display:flex;justify-content:center;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:7px 16px;text-decoration:none;text-align:center;transition:background .25s}
 .announce a:hover{background:var(--green-d)}
 .announce .tag{background:#d8b47e;color:var(--ink);padding:2px 12px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);font-size:14px}
 .announce .dot{width:9px;height:9px;background:#d8b47e;transform:rotate(45deg);animation:pulse 1.8s ease-in-out infinite}
 .announce u{text-underline-offset:4px;text-decoration-thickness:2px}
 @keyframes pulse{50%{transform:rotate(45deg) scale(1.7);opacity:.5}}
 </style>
+<div class="announce"><a href="https://forms.gle/NhnRqpRWiuRjMpYi9" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><span>ההרשמה לשיעורי רכיבה בעיצומה</span><span class="tag">מקומות אחרונים</span><u>להרשמה ←</u></a></div>
 <header class="nav">
-  <div class="announce"><a href="https://forms.gle/NhnRqpRWiuRjMpYi9" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><span>ההרשמה לשיעורי רכיבה בעיצומה</span><span class="tag">מקומות אחרונים</span><u>להרשמה ←</u></a></div>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="MRH Ranch, לראש העמוד">MRH<small>RANCH</small></a>
     <nav aria-label="ראשי"><ul>
